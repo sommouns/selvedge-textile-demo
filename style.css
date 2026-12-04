@@ -13,3 +13,12 @@ body[data-camera="full"] #hint,body[data-camera="foot"] #hint{display:none}
 #cameraTools button:hover{box-shadow:inset 0 0 0 1px #b5ccc1}
 .immersive #cameraTools{display:none}body[data-tool=orbit] canvas{cursor:grab}body[data-tool=pan] canvas{cursor:move}
 @media(max-width:760px){#cameraTools{top:74px;left:10px}#cameraTools button{min-height:36px}}
+
+/* ---- R18 控制条 ---- */
+#r18bar{position:fixed;z-index:4;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:4px;align-items:center;padding:5px 6px;background:#2b1d22e8;border:1px solid #ffd7e02e;border-radius:12px;color:#f6ece7}
+#r18bar span{font:700 11px/1 monospace;letter-spacing:.16em;color:#ff9fb4;padding:0 6px}
+#r18bar button{font:500 13px/1.1 system-ui;padding:7px 10px;color:#f3e7e2;background:transparent;border:1px solid #ffffff26;border-radius:8px}
+#r18bar button[aria-pressed=true]{background:#f2dfe1;color:#3a2228;border-color:#fff}
+#r18bar button:hover{box-shadow:inset 0 0 0 1px #ffc9d6}
+body[data-camera=vulva] #hint,body[data-camera=chest] #hint{display:none}
+@media(max-width:760px){#r18bar{top:auto;bottom:124px;flex-wrap:wrap;justify-content:center;max-width:96vw}}

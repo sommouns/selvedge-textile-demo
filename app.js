@@ -37,7 +37,7 @@ for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{pointerTool
 $("zoomIn").onclick=()=>zset(zoom*1.22);$("zoomOut").onclick=()=>zset(zoom/1.22);$("resetView").onclick=()=>studioView("full");
 function panBy(dx,dy){const s=2*camera.position.distanceTo(cameraPivot)*Math.tan(T.MathUtils.degToRad(camera.fov/2))/canvas.clientHeight;
  pan.copy(cameraPivot).sub(V(0,viewCenter(),0));pan.addScaledVector(V(1,0,0).applyQuaternion(camera.quaternion),-dx*s);pan.addScaledVector(V(0,1,0).applyQuaternion(camera.quaternion),dy*s);pan.x=T.MathUtils.clamp(pan.x,-1.35,1.35);pan.z=T.MathUtils.clamp(pan.z,-1.35,1.35);pan.y=T.MathUtils.clamp(pan.y,-viewCenter(),3.99-viewCenter())}
-function zset(z){zoom=Math.min(3.4,Math.max(.40,z));cameraUpdate()}
+function zset(z){zoom=Math.min(globalThis.R18_MAX_ZOOM||3.4,Math.max(globalThis.R18?.18:.40,z));cameraUpdate()}
 canvas.onpointerdown=e=>{if(points.size>=2)return;canvas.focus({preventScroll:true});audioStart();canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.clientX,e.clientY]);if(points.size===2){stopGrab(true);mode="pinch";zoomMid=pair();return}last=[e.clientX,e.clientY];if(held){stopGrab(true);return}let h=pointerTool==="fabric"&&e.button===0&&!e.shiftKey&&!e.altKey&&pick(...last);if(h){begin(h);mode="pull"}else mode=e.button===1||e.altKey||(e.button===0&&!e.shiftKey&&pointerTool==="pan")?"pan":"orbit"};
 function pair(){let [a,b]=[...points.values()];return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])]}
 canvas.onpointermove=e=>{if(!points.has(e.pointerId))return;points.set(e.pointerId,[e.clientX,e.clientY]);if(points.size===2){let p=pair();panBy(p[0]-zoomMid[0],p[1]-zoomMid[1]);zset(zoom*p[2]/Math.max(1,zoomMid[2]));zoomMid=p;return}let x=e.clientX,y=e.clientY,dx=x-last[0],dy=y-last[1];last=[x,y];if(mode==="pull"&&grip&&!held){ray(x,y).ray.intersectPlane(plane,spot);let move=spot.clone().sub(grip.start);move.addScaledVector(camera.getWorldDirection(V()),-Math.min(.25,move.length()*.38));pull(move)}if(mode==="orbit"){angle-=dx*.0052;pitch=Math.min(.97,Math.max(-1.11,pitch+dy*.0034))}if(mode==="pan")panBy(dx,dy);cameraUpdate()};
@@ -52,17 +52,18 @@ $("sock").onclick=()=>{tab=0;library()};$("skirt").onclick=()=>{tab=1;library()}
 $("hide").onclick=()=>{document.body.classList.toggle("immersive");$("hide").textContent=document.body.classList.contains("immersive")?"退出沉浸":"沉浸"};$("close").onclick=()=>$("modal").close();
 $("guide").onclick=()=>{$("dialogbody").innerHTML="<small>FIELD GUIDE</small><h2>操作指南</h2><p>按住腿上的纱面向旁边拉，松手看它回贴。张力达到上限会留下破口。拖动裙摆可以展开附近的褶皱。</p><p>选「旋转」或「平移」后，直接拖人物也能取景。「＋」「−」调整远近，「全景」一键找回模特。捏布模式下拖背景或按 Shift 拖动可环绕，滚轮以指针为中心缩放，Alt 拖动可平移。触屏双指可同时缩放和平移。</p><p>聚焦模型后，方向键转动，按住空格并用方向键牵拉。1 固定或松开，R 复原，Ctrl / ⌘ + Z 撤销，0 回到全景。</p>";$("modal").showModal()};
 $("observe").onclick=()=>{let b=$("dialogbody");b.innerHTML='<small>STUDIO SETTINGS</small><h2>观察设置</h2>';for(let [name,checked,fn] of [["微风",wind,x=>wind=x],["侧光",light,x=>{light=x;rim.intensity=x?1.55:0}],["织物声音",sound,x=>{feedback(0);sound=x}],["触觉反馈",haptic,x=>haptic=x],["环境音乐",music,x=>{audioStart();music=x;musicSet()}]]){let l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.checked=checked;i.onchange=()=>fn(i.checked);l.append(i," "+name);b.append(l)}for(let [title,a] of [["回到正面",0],["查看侧面",pi/2]]){let bt=document.createElement("button");bt.textContent=title;bt.onclick=()=>{home(a);$("modal").close()};b.append(bt)}$("modal").showModal()};
-library();status();
+library();status();if(globalThis.Intimate){Intimate.bind();Intimate.applyWear()}
 for(const o of items)o.userData.solver=new FabricDynamics(o);
 function studioView(id){
   let mobile=innerWidth/innerHeight<.85;
-  let views={arm:[.47,.02,mobile?3.4:3.25,.48,3.38],full:[.13,.01,mobile?.88:.64,0,1.98],material:[.11,.04,1,0,viewCenter()],knee:[.47,.01,mobile?2.8:2.55,-.23,1.35],hem:[.64,.04,mobile?2.35:1.85,.02,2.48],foot:[.85,.14,mobile?2.72:2.12,-.04,.26],low:[.4,-.74,mobile?2.15:1.62,0,2.13],back:[3.0,.02,mobile?.88:.64,0,1.98]};
+  let views={arm:[.47,.02,mobile?3.4:3.25,.48,3.38],full:[.13,.01,mobile?.88:.64,0,1.98],material:[.11,.04,1,0,viewCenter()],knee:[.47,.01,mobile?2.8:2.55,-.23,1.35],hem:[.64,.04,mobile?2.35:1.85,.02,2.48],foot:[.85,.14,mobile?2.72:2.12,-.04,.26],low:[.4,-.74,mobile?2.15:1.62,0,2.13],back:[3.0,.02,mobile?.88:.64,0,1.98],vulva:[-.05,-.34,mobile?6.4:6.0,0,2.26],chest:[.03,.10,mobile?3.4:3.2,0,3.46]};
   document.body.dataset.camera=id;let [a,p,z,x,y]=views[id]||views.material;angle=a;pitch=p;pan.set(x,y-viewCenter(),0);zset(z);
 }
-$("shots").onclick=()=>{let b=$("dialogbody");b.innerHTML="<small>CAMERA</small><h2>观察部位</h2><div class='view-grid'></div>";for(let [id,label] of [["full","肩部至足部"],["back","背面穿搭"],["arm","手臂肌理"],["material","织物正面"],["hem","裙腰与下摆"],["knee","膝部针织"],["foot","脚跟与足弓"],["low","裙摆仰视"]]){let bt=document.createElement("button");bt.textContent=label;bt.onclick=()=>{studioView(id);$("modal").close()};b.lastChild.append(bt)}$("modal").showModal()};
+$("shots").onclick=()=>{let b=$("dialogbody");b.innerHTML="<small>CAMERA</small><h2>观察部位</h2><div class='view-grid'></div>";for(let [id,label] of [["full","肩部至足部"],["back","背面穿搭"],["arm","手臂肌理"],["material","织物正面"],["hem","裙腰与下摆"],["knee","膝部针织"],["foot","脚跟与足弓"],["low","裙摆仰视"],["vulva","私处特写"],["chest","胸部特写"]]){let bt=document.createElement("button");bt.textContent=label;bt.onclick=()=>{studioView(id);$("modal").close()};b.lastChild.append(bt)}$("modal").showModal()};
 let prev=performance.now(),debt=0,camProj=V(),lastShadow=-1000,slowFrames=0,fastFrames=0;
 
 function frame(now){
+  globalThis.__frames=(globalThis.__frames|0)+1;
   requestAnimationFrame(frame);if(document.hidden){prev=now;return}let elapsed=now-prev;if(elapsed>45&&elapsed<450){slowFrames++;fastFrames=0}else if(elapsed<25){fastFrames++;slowFrames=Math.max(0,slowFrames-1)}if(slowFrames>35&&renderer.getPixelRatio()>.76){renderer.setPixelRatio(Math.max(.75,renderer.getPixelRatio()*.88));slowFrames=0}else if(fastFrames>240&&renderer.getPixelRatio()<Math.min(devicePixelRatio,1.8)){renderer.setPixelRatio(Math.min(devicePixelRatio,1.8,renderer.getPixelRatio()+.1));fastFrames=0}if(now-lastShadow>(grip?95:330)){renderer.shadowMap.needsUpdate=true;lastShadow=now}let dt=Math.max(0,Math.min(.056,(now-prev)/1000));prev=now;debt=Math.min(debt+dt,.056);
   const h=1/90;let count=0;while(debt>=h&&count<5){clock+=h;for(const o of items){let solver=o.userData.solver;if(solver.skirt&&!wind&&!grip&&!solver.active)continue;solver.step(h,grip&&grip.o===o?grip:null)}debt-=h;count++}
   if(count)for(const o of items){let s=o.userData.solver;if(s.active||s.skirt)s.flush()}
@@ -72,8 +73,10 @@ function frame(now){
 }
 function applyLinkedView() {
   const requested = location.hash.slice(1);
+  const cam = requested.match(/^cam=([-0-9.,]+)/);
+  if (cam) { const v = cam[1].split(",").map(Number); angle = v[0] || 0; pitch = v[1] || 0; zset(v[2] || 1); pan.set(v[3] || 0, (v[4] || viewCenter()) - viewCenter(), 0); cameraUpdate(); delete document.body.dataset.camera; return; }
   const view = requested === "face" ? "full" : requested;
-  if (["full","back","arm","material","hem","knee","foot","low"].includes(view)) studioView(view);
+  if (["full","back","arm","material","hem","knee","foot","low","vulva","chest"].includes(view)) studioView(view);
 }
 applyLinkedView();
 addEventListener("hashchange", applyLinkedView);
