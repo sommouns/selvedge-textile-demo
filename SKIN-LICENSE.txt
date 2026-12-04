@@ -1,0 +1,7 @@
+MakeHuman system skin assets | CC0 1.0 Universal
+The bundled young_asian_female.mhmat explicitly credits Data Collection AB, Joel Palmius and Jonas Hauquier and identifies young_lightskinned_female_diffuse3.png as its diffuse map.
+Official asset pack
+https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+License
+https://creativecommons.org/publicdomain/zero/1.0/
+This project includes the original material and colour texture in source-model and an offline WebP representation in dist/skin-atlas.js. The texture is sampled with hm08 UV coordinates.

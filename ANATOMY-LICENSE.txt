@@ -1,0 +1,12 @@
+MakeHuman anatomy assets
+The base mesh and the female-young adult macro target are CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md
+https://github.com/makehumancommunity/mpfb2/blob/master/src/mpfb/data/3dobjs/base.obj
+https://github.com/makehumancommunity/mpfb2/blob/master/src/mpfb/data/targets/macrodetails/caucasian-female-young.target.gz
+The hm08 base mesh lists Data Collection AB, Joel Palmius and Jonas Hauquier as copyright holders at dedication. The core body asset and portrait target are distributed with their original notices. This application morphs, poses, fits, subdivides, repacks and resamples the asset. The hosiery uses an independent closed swept grid fitted onto the subdivided human, with a convex textile bridge over the toe webs. Clothing zones share body geometry. The mesh is a clothing display form.
+
+The portrait shape also uses the MPFB CC0 adult female target asian-female-young.target.gz, bundled in source-model as portrait.target.gz.
+https://raw.githubusercontent.com/makehumancommunity/mpfb2/master/src/mpfb/data/targets/macrodetails/asian-female-young.target.gz
+SHA-256 ee17da733288434e5b6fa120497f1fa6e72bf7faad5d694b0431d7275139170d
+The colour atlas is documented in SKIN-LICENSE.txt.
